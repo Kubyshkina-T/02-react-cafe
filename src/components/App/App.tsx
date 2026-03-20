@@ -7,7 +7,7 @@ import VoteStats from "../VoteStats/VoteStats";
 import Notification from "../Notification/Notification";
 
 export default function App() {
-  const [counter, setCounter] = useState(
+  const [votes, setVotes] = useState(
     {
       good: 0,
       neutral: 0,
@@ -15,13 +15,13 @@ export default function App() {
     });
  
   const handleVote = (type: VoteType) => {
-    setCounter(counter => ({
-      ...counter,
-      [type]: counter[type] + 1,
+    setVotes(votes => ({
+      ...votes,
+      [type]: votes[type] + 1,
     }));
   };
   const resetVotes = () => {
-    setCounter({
+    setVotes({
       good: 0,
       neutral: 0,
       bad: 0,
@@ -29,9 +29,9 @@ export default function App() {
 
   };
 
-  const totalVotes = counter.good + counter.neutral + counter.bad;
+  const totalVotes = votes.good + votes.neutral + votes.bad;
   const positiveRate = totalVotes > 0
-      ? Math.round((counter.good / totalVotes) * 100)
+      ? Math.round((votes.good / totalVotes) * 100)
     : 0;
   
   return (
@@ -44,7 +44,7 @@ export default function App() {
       />
       {totalVotes > 0 ? (
         <VoteStats
-          votes={counter}
+          votes={votes}
           totalVotes={totalVotes}
           positiveRate={positiveRate} />
       ) : (
