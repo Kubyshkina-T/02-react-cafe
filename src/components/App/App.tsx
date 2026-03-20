@@ -5,6 +5,7 @@ import { useState } from "react";
 import type {VoteType } from "../../types/votes";
 import VoteStats from "../VoteStats/VoteStats";
 import type { VoteStatsProps } from "../VoteStats";
+import Notification from "../Notification/Notification";
 
 export default function App() {
 const [counter, setCounter] = useState(
@@ -28,26 +29,29 @@ const [counter, setCounter] = useState(
     });
 
   };
-  
+
   const totalVotes = counter.good + counter.neutral + counter.bad;
   const positiveRate = totalVotes > 0
       ? Math.round((counter.good / totalVotes) * 100)
     : 0;
   
-  
   return (
     <div className={css.app}>
-      <CafeInfo /> 
+      <CafeInfo />
       <VoteOptions
         onVote={handleVote}
         onReset={resetVotes}
-        canReset={totalVotes>0}
+        canReset={totalVotes > 0}
       />
-      <VoteStats
-        votes={counter}
-        totalVotes={totalVotes}
-        positiveRate={positiveRate} />
-   </div>
+      {totalVotes > 0 ? (
+        <VoteStats
+          votes={counter}
+          totalVotes={totalVotes}
+          positiveRate={positiveRate} />
+      ) : (
+        <Notification />
+      )}
+    </div>
   );
 }
 
