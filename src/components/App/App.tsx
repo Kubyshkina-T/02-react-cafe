@@ -4,16 +4,15 @@ import VoteOptions from "../VoteOptions/VoteOptions";
 import { useState } from "react";
 import type {VoteType } from "../../types/votes";
 import VoteStats from "../VoteStats/VoteStats";
-import type { VoteStatsProps } from "../VoteStats";
 import Notification from "../Notification/Notification";
 
 export default function App() {
-const [counter, setCounter] = useState(
+  const [counter, setCounter] = useState(
     {
       good: 0,
       neutral: 0,
       bad: 0
-  });
+    });
  
   const handleVote = (type: VoteType) => {
     setCounter(counter => ({
